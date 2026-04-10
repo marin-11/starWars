@@ -11,12 +11,12 @@ import java.util.List;
 public class PersonWindow extends BasicWindow {
 
     private final UIController ui;
-    private final PeopleService service;
+    private final Person person;
 
-    public PersonWindow(UIController ui, PeopleService service) {
+    public PersonWindow(UIController ui,  Person person) {
         super("All People");
         this.ui = ui;
-        this.service = service;
+        this.person = person;
         setHints(List.of(Hint.CENTERED));
         setComponent(build());
     }
@@ -29,14 +29,10 @@ public class PersonWindow extends BasicWindow {
         ActionListBox alb = new ActionListBox();
         panel.addComponent(alb);
 
-        ArrayList<Person> people = service.getPeople();
-        int id;
-        for (Person person : people) {
-            int i = person.url().indexOf("people/") + "people/".length();
-            id = Integer.valueOf(person.url().substring(i, person.url().length() - 1));
-            alb.addItem("(" + id + ")" + person.name(), () -> {
-            });
-        }
+        alb.addItem(person.name(), () -> {});
+        alb.addItem(person.homeworld(), () -> {});
+        alb.addItem(person.birthYear(), () -> {});
+
         panel.addComponent(new Button("Back", () -> ui.closeWindow(this)));
 
         return panel;

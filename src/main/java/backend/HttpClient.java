@@ -6,10 +6,12 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
 
 public class HttpClient {
     private OkHttpClient client;
-    private String baseURI;
+    public String baseURI;
 
 
     public HttpClient(String baseURL) {
@@ -18,14 +20,18 @@ public class HttpClient {
     }
 
     public <T> T getOne(String url, Class<T> tClass) throws IOException {
+        return getOne(URI.create(this.baseURI + url), tClass);
+    }
+
+    public <T> T getOne(URI fullURL, Class<T> tClass) throws IOException {
         Request request = new Request.Builder()
-                .url(this.baseURI + url)
+                .url(fullURL.toURL())
                 .get()
                 .build();
 
         Response response = this.client.newCall(request).execute();
         if (response.isSuccessful()) {
-            ObjectMapper objectMapper = new ObjectMapper();
+            ObjectMapper objectMapper = new ObjectMapper(); //Here
             return objectMapper.readValue(response.body().string(), tClass);
         } else throw new RuntimeException("Unexpected code " + response);
     }

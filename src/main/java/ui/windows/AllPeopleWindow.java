@@ -29,14 +29,18 @@ public class AllPeopleWindow extends BasicWindow {
         ActionListBox alb = new ActionListBox();
         panel.addComponent(alb);
 
+        //service.getPerson(1);
+
         ArrayList<Person> people = service.getPeople();
         int id;
         for (Person person : people) {
             int i = person.url().indexOf("people/") + "people/".length();
-            id = Integer.valueOf(person.url().substring(i, person.url().length() - 1));
+            String idString = person.url().substring(i, person.url().length());
+            id = Integer.valueOf(idString);
             alb.addItem("(" + id + ")" + person.name(),
-                    () -> {ui.showPersonWindow(person);
-            });
+                    () -> {
+                        ui.showPersonWindow(person);
+                    });
         }
         panel.addComponent(new Button("Back", () -> ui.closeWindow(this)));
 
